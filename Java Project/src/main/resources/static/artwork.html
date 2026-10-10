@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artwork Details &bull; Online Art Exhibition</title>
+  <meta name="description" content="View artwork specifications, dimensions, medium details, artist statement, and direct acquisition options.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-badge"></span>
+        <span>VERDANT</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-left: 4px; border-left: 1px solid var(--border-medium); padding-left: 8px;">ART EXHIBITION</span>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu">&#9776;</button>
+
+      <ul class="nav-links">
+        <li><a href="/gallery.html" class="nav-link active">Gallery</a></li>
+        <li><a href="/exhibitions.html" class="nav-link">Virtual Exhibitions</a></li>
+        <li><a href="/auctions.html" class="nav-link">Live Auctions</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Artwork Detail Main -->
+  <main class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
+    <div style="margin-bottom: var(--space-4);">
+      <a href="/gallery.html" style="font-size: 0.875rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px;">
+        &larr; Back to Curated Gallery
+      </a>
+    </div>
+
+    <div id="artwork-detail-container" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-10); align-items: start;">
+      
+      <!-- Artwork Image Viewport -->
+      <div>
+        <div style="background-color: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden;">
+          <img id="artwork-main-image" src="" alt="Artwork" style="width: 100%; height: auto; display: block;">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-2); font-size: 0.75rem; color: var(--text-muted);">
+          <span>Original High-Resolution Curated Record</span>
+          <span id="artwork-views">0 views</span>
+        </div>
+      </div>
+
+      <!-- Artwork Metadata Sheet & Actions -->
+      <div>
+        <div style="margin-bottom: var(--space-4);">
+          <span id="artwork-category" class="badge badge-approved" style="margin-bottom: 8px;">Fine Art</span>
+          <h1 id="artwork-title" style="font-size: 1.875rem; margin-top: 6px; margin-bottom: 4px;">Artwork Title</h1>
+          <div id="artwork-artist-name" style="font-size: 1.125rem; color: var(--text-secondary); margin-bottom: 16px;">
+            Artist Name
+          </div>
+        </div>
+
+        <!-- Price Section -->
+        <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: var(--space-4); margin-bottom: var(--space-6);">
+          <div style="font-size: 0.8125rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 2px;">Studio Direct Price</div>
+          <div id="artwork-price-display"></div>
+        </div>
+
+        <!-- Purchase & Negotiation Actions -->
+        <div id="artwork-actions" style="margin-bottom: var(--space-8);">
+          <!-- Buttons injected by artwork-detail.js -->
+        </div>
+
+        <!-- Specifications Table -->
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-6); margin-bottom: var(--space-6);">
+          <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-3);">Artwork Specifications</h3>
+          <dl style="display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; font-size: 0.875rem;">
+            <dt style="color: var(--text-muted);">Medium</dt>
+            <dd id="artwork-medium" style="color: var(--text-primary); font-weight: 500;">Oil on Canvas</dd>
+
+            <dt style="color: var(--text-muted);">Dimensions</dt>
+            <dd id="artwork-dimensions" style="color: var(--text-primary); font-weight: 500;">60 x 80 cm</dd>
+
+            <dt style="color: var(--text-muted);">Year Created</dt>
+            <dd id="artwork-year" style="color: var(--text-primary); font-weight: 500;">2024</dd>
+
+            <dt style="color: var(--text-muted);">Authenticity</dt>
+            <dd style="color: var(--color-green-primary); font-weight: 500;">Verified Studio Original &bull; Certificate Included</dd>
+          </dl>
+        </div>
+
+        <!-- Description -->
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-6); margin-bottom: var(--space-6);">
+          <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-3);">Artist Statement</h3>
+          <p id="artwork-description" style="font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.6;"></p>
+        </div>
+
+        <!-- Artist Bio Box -->
+        <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: var(--space-4);">
+          <h4 style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: var(--space-2);">About the Artist</h4>
+          <p id="artwork-artist-bio" style="font-size: 0.875rem; color: var(--text-secondary); margin: 0;"></p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Price Negotiation & Inquiry Modal -->
+  <div class="modal-backdrop" id="negotiation-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Inquire &amp; Submit Price Offer</h3>
+        <button class="modal-close-btn" id="close-negotiation-modal">&times;</button>
+      </div>
+      <form id="negotiation-form" onsubmit="ArtworkDetail.submitOffer(event)">
+        <div class="modal-body">
+          <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-subtle); padding: 12px; border-radius: var(--radius-sm); margin-bottom: 16px;">
+            <div style="font-size: 0.8125rem; color: var(--text-muted);">Artwork Subject</div>
+            <strong id="modal-artwork-title" style="font-size: 1rem;"></strong>
+            <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 4px;">
+              Listed Price: <strong id="modal-artwork-price"></strong>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="offer-amount-input">Your Proposed Offer Amount ($ USD) *</label>
+            <input type="number" id="offer-amount-input" class="form-input" required min="1" step="any">
+            <div class="form-help">Enter the amount you wish to propose to the artist/owner for direct acquisition.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="offer-message-input">Message / Questions to the Artist</label>
+            <textarea id="offer-message-input" class="form-textarea" placeholder="Introduce yourself, mention your interest in the piece, or state terms..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('negotiation-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" id="submit-offer-btn" class="btn btn-primary">Send Official Offer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Verdant Art Exhibition Platform.</span>
+      <span>Minimal Green &amp; Monochrome Design System</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/artwork-detail.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ArtworkDetail.init();
+    });
+  </script>
+</body>
+</html>

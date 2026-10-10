@@ -1,0 +1,159 @@
+# ==============================================================================
+# .gitignore - Verdant Online Art Exhibition Platform (Java / Spring Boot)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables & Secret Configuration Files
+# ------------------------------------------------------------------------------
+# Prevent real secrets, passwords, database credentials and API keys from leaking
+.env
+.env.*
+*.env
+!.env.example
+!.env.template
+
+# Spring Boot secret / local profile configuration files
+application-local.yml
+application-local.yaml
+application-local.properties
+application-secret*.yml
+application-secret*.yaml
+application-secret*.properties
+secret*.yml
+secret*.yaml
+secret*.properties
+secrets.yml
+secrets.properties
+
+# Cloud, Service Account & API credentials
+credentials.json
+service-account*.json
+client_secret*.json
+
+# Private Keys, Certificates and Java Keystores
+*.key
+*.pem
+*.pkcs12
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.cer
+*.crt
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# ------------------------------------------------------------------------------
+# 2. Local Database & Runtime State
+# ------------------------------------------------------------------------------
+# H2 Embedded database files and locks
+*.mv.db
+*.trace.db
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+
+# Database storage folder (track empty directory via .gitkeep)
+data/*
+!data/.gitkeep
+
+# ------------------------------------------------------------------------------
+# 3. User Uploads & Media Files
+# ------------------------------------------------------------------------------
+# Storage folder for user-uploaded artworks and pictures
+uploads/*
+!uploads/.gitkeep
+
+# ------------------------------------------------------------------------------
+# 4. Build Artifacts & Compiled Binaries (Maven)
+# ------------------------------------------------------------------------------
+target/
+target/*
+*.class
+
+# Packaged binaries
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Maven release and dependency plugins
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Bundled local Maven distributions (unzipped binaries should not be in Git)
+apache-maven-*/
+
+# ------------------------------------------------------------------------------
+# 5. IDE & Editor Configuration
+# ------------------------------------------------------------------------------
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+.metadata/
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------------------------------------------
+# 6. Operating System Files
+# ------------------------------------------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.directory
+
+# ------------------------------------------------------------------------------
+# 7. Log Files & Crash Dumps
+# ------------------------------------------------------------------------------
+*.log
+logs/
+hs_err_pid*
+replay_pid*

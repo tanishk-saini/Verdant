@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal &bull; Online Art Platform</title>
+  <meta name="description" content="Comprehensive curation, moderation, analytics, and platform governance dashboard.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-badge"></span>
+        <span>VERDANT</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-left: 4px; border-left: 1px solid var(--border-medium); padding-left: 8px;">ADMIN PORTAL</span>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu">&#9776;</button>
+
+      <ul class="nav-links">
+        <li><a href="/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="/exhibitions.html" class="nav-link">Virtual Exhibitions</a></li>
+        <li><a href="/auctions.html" class="nav-link">Live Auctions</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Main -->
+  <main class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-6); flex-wrap: wrap; gap: 12px;">
+      <div>
+        <h1 style="font-size: 1.875rem; margin-bottom: 4px;">Platform Governance &amp; Curation</h1>
+        <p style="color: var(--text-secondary);">Real-time moderation, user management, curatorial scheduling, and financial transaction ledger.</p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button id="open-new-exhibition-btn" class="btn btn-primary">+ Create New Exhibition</button>
+      </div>
+    </div>
+
+    <!-- Live Analytics Cards (Actual Live DB Data) -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value" id="stat-admin-users">0</div>
+        <div class="stat-subtext">Registered platform members</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Verified Artists</div>
+        <div class="stat-value" id="stat-admin-artists">0</div>
+        <div class="stat-subtext">Active studios</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Artworks</div>
+        <div class="stat-value" id="stat-admin-artworks">0</div>
+        <div class="stat-subtext">In global catalog</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Moderation</div>
+        <div class="stat-value" id="stat-admin-pending" style="color: #D97706;">0</div>
+        <div class="stat-subtext">Awaiting curator review</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Exhibitions</div>
+        <div class="stat-value" id="stat-admin-exhibitions" style="color: var(--color-green-primary);">0</div>
+        <div class="stat-subtext">Live virtual halls</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Auctions</div>
+        <div class="stat-value" id="stat-admin-auctions">0</div>
+        <div class="stat-subtext">Open bidding rooms</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Sales Volume</div>
+        <div class="stat-value" id="stat-admin-volume" style="color: var(--color-green-primary);">$0.00</div>
+        <div class="stat-subtext">Verified transactions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Platform Fees Earned</div>
+        <div class="stat-value" id="stat-admin-fees" style="color: var(--color-green-primary);">$0.00</div>
+        <div class="stat-subtext">Curation commission</div>
+      </div>
+    </div>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-target="tab-moderation">Artwork Moderation</button>
+      <button class="tab-btn" data-target="tab-exhibitions-mgmt">Exhibitions &amp; Curation</button>
+      <button class="tab-btn" data-target="tab-submissions-mgmt">Artist Submissions</button>
+      <button class="tab-btn" data-target="tab-users-mgmt">User Accounts</button>
+      <button class="tab-btn" data-target="tab-transactions">Transaction Ledger</button>
+      <button class="tab-btn" data-target="tab-announcements">Announcements</button>
+      <button class="tab-btn" data-target="tab-settings">System Settings</button>
+    </div>
+
+    <!-- Tab 1: Artwork Moderation Queue -->
+    <div class="tab-pane active" id="tab-moderation">
+      <div style="margin-bottom: var(--space-4);">
+        <h3 style="font-size: 1.125rem;">Pending Artwork Approvals</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Review uploaded artworks before they are published to the public gallery.</p>
+      </div>
+
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Artwork Title</th>
+              <th>Artist</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Moderation Actions</th>
+            </tr>
+          </thead>
+          <tbody id="pending-artworks-tbody">
+            <tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading moderation queue...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Exhibitions Management -->
+    <div class="tab-pane" id="tab-exhibitions-mgmt">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-4);">
+        <div>
+          <h3 style="font-size: 1.125rem;">Virtual Exhibition Halls</h3>
+          <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Schedule, curate, and maintain online exhibition halls.</p>
+        </div>
+      </div>
+
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Exhibition Title</th>
+              <th>Schedule Dates</th>
+              <th>Status</th>
+              <th>Location Type</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-exhibitions-tbody">
+            <tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading exhibitions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Exhibition Submissions Review -->
+    <div class="tab-pane" id="tab-submissions-mgmt">
+      <div style="margin-bottom: var(--space-4);">
+        <h3 style="font-size: 1.125rem;">Artist Exhibition Submissions</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Select or decline artist artworks submitted for specific curated exhibitions.</p>
+      </div>
+
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Target Exhibition</th>
+              <th>Artwork &amp; Artist</th>
+              <th>Date Submitted</th>
+              <th>Artist Notes</th>
+              <th>Curator Decision</th>
+            </tr>
+          </thead>
+          <tbody id="admin-submissions-tbody">
+            <tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading submissions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 4: User Accounts Management -->
+    <div class="tab-pane" id="tab-users-mgmt">
+      <div style="margin-bottom: var(--space-4);">
+        <h3 style="font-size: 1.125rem;">Registered Users &amp; Permissions</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Manage user roles, access privileges, and account activation states.</p>
+      </div>
+
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Full Name</th>
+              <th>Email Address</th>
+              <th>Assigned Role</th>
+              <th>Account Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-tbody">
+            <tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading user records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 5: Transaction Ledger -->
+    <div class="tab-pane" id="tab-transactions">
+      <div style="margin-bottom: var(--space-4);">
+        <h3 style="font-size: 1.125rem;">Platform Transaction Ledger</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Complete audit trail of all direct acquisitions, negotiated purchases, and auction settlements.</p>
+      </div>
+
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date &amp; Time</th>
+              <th>Artwork Title</th>
+              <th>Buyer (Collector)</th>
+              <th>Seller (Artist/Owner)</th>
+              <th>Total Settled</th>
+              <th>Platform Commission</th>
+            </tr>
+          </thead>
+          <tbody id="admin-purchases-tbody">
+            <tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading transaction ledger...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 6: Announcements -->
+    <div class="tab-pane" id="tab-announcements">
+      <div style="max-width: 600px; background-color: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 24px; border-radius: var(--radius-sm);">
+        <h3 style="font-size: 1.125rem; margin-bottom: 8px;">Broadcast Platform Announcement</h3>
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 16px;">
+          Send high-priority system announcements and notifications to all platform users.
+        </p>
+
+        <form id="broadcast-announcement-form">
+          <div class="form-group">
+            <label class="form-label" for="announcement-title-input">Announcement Title *</label>
+            <input type="text" id="announcement-title-input" class="form-input" required placeholder="e.g. New Curated Exhibition Hall Opening">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="announcement-msg-input">Notification Message *</label>
+            <textarea id="announcement-msg-input" class="form-textarea" required placeholder="Detailed message text for platform collectors and artists..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="announcement-link-input">Target Link (Optional)</label>
+            <input type="text" id="announcement-link-input" class="form-input" placeholder="/exhibitions.html">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Broadcast Notification</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tab 7: System Settings -->
+    <div class="tab-pane" id="tab-settings">
+      <div style="margin-bottom: var(--space-4);">
+        <h3 style="font-size: 1.125rem;">Core Platform Settings</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Configure commission rates, payout terms, and curation parameters.</p>
+      </div>
+
+      <div id="admin-settings-container">
+        <!-- Injected by admin-dashboard.js -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Create New Exhibition Modal -->
+  <div class="modal-backdrop" id="new-exhibition-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Create Virtual Exhibition Hall</h3>
+        <button class="modal-close-btn" id="close-new-exhibition-btn">&times;</button>
+      </div>
+      <form id="new-exhibition-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="exhibition-title-input">Exhibition Title *</label>
+            <input type="text" id="exhibition-title-input" class="form-input" required placeholder="e.g. Luminescence: Modern Light Studies">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exhibition-cover-url-input">Cover Banner Image URL *</label>
+            <input type="text" id="exhibition-cover-url-input" class="form-input" required placeholder="https://... or uploaded image path">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="exhibition-start-date-input">Opening Date *</label>
+              <input type="date" id="exhibition-start-date-input" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exhibition-end-date-input">Closing Date *</label>
+              <input type="date" id="exhibition-end-date-input" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exhibition-desc-input">Short Summary Description</label>
+            <textarea id="exhibition-desc-input" class="form-textarea" placeholder="Brief summary of the exhibition theme..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exhibition-curator-input">Curatorial Statement</label>
+            <textarea id="exhibition-curator-input" class="form-textarea" placeholder="Comprehensive curatorial statement analyzing the participating artists and thematic significance..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('new-exhibition-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" id="create-exhibition-submit-btn" class="btn btn-primary">Create &amp; Schedule Exhibition</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Verdant Art Exhibition Platform.</span>
+      <span>Minimal Green &amp; Monochrome Design System</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AdminDashboard.init();
+    });
+  </script>
+</body>
+</html>

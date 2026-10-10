@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Studio Profile &bull; Online Art Exhibition</title>
+  <meta name="description" content="View artist biography, exhibition history, location, statement, and curated portfolio.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-badge"></span>
+        <span>VERDANT</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-left: 4px; border-left: 1px solid var(--border-medium); padding-left: 8px;">ART EXHIBITION</span>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu">&#9776;</button>
+
+      <ul class="nav-links">
+        <li><a href="/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="/exhibitions.html" class="nav-link">Virtual Exhibitions</a></li>
+        <li><a href="/auctions.html" class="nav-link">Live Auctions</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Artist Profile Main -->
+  <main class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
+    <div style="margin-bottom: var(--space-4);">
+      <a href="/gallery.html" style="font-size: 0.875rem; color: var(--text-muted);">&larr; Back to Gallery</a>
+    </div>
+
+    <!-- Artist Bio Header Card -->
+    <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: var(--space-8); margin-bottom: var(--space-8);">
+      <div style="display: flex; gap: var(--space-6); align-items: center; flex-wrap: wrap;">
+        <img id="artist-avatar" src="" alt="Artist" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-medium);">
+        <div>
+          <span class="badge badge-approved" style="margin-bottom: 6px;">Verified Studio Artist</span>
+          <h1 id="artist-name" style="font-size: 1.875rem; margin-top: 4px; margin-bottom: 4px;">Artist Name</h1>
+          <div style="display: flex; gap: 16px; font-size: 0.875rem; color: var(--text-muted);">
+            <span id="artist-location">Location</span>
+            <span id="artist-website"></span>
+          </div>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); margin-top: var(--space-4);">
+        <p id="artist-bio" style="font-size: 0.9375rem; color: var(--text-secondary); max-width: 800px; line-height: 1.6; margin: 0;"></p>
+      </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div>
+      <h2 style="font-size: 1.375rem; margin-bottom: var(--space-4);">Curated Studio Portfolio</h2>
+      <div class="artwork-grid" id="artist-portfolio-grid">
+        <!-- Injected via script -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Verdant Art Exhibition Platform.</span>
+      <span>Minimal Green &amp; Monochrome Design System</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const artistId = params.get('id');
+      if (!artistId) {
+        window.location.href = '/gallery.html';
+        return;
+      }
+
+      try {
+        const userRes = await fetch(`/api/users/${artistId}`);
+        const userData = await userRes.json();
+        if (userData.success && userData.data) {
+          const u = userData.data;
+          document.title = `${u.fullName} - Studio Portfolio | Verdant Art`;
+          document.getElementById('artist-name').textContent = u.fullName;
+          document.getElementById('artist-avatar').src = u.avatarUrl || '/assets/avatar-default.svg';
+          document.getElementById('artist-location').textContent = u.location || 'International Studio';
+          document.getElementById('artist-bio').textContent = u.bio || 'Exhibiting artist on Verdant platform.';
+          if (u.website) {
+            document.getElementById('artist-website').innerHTML = `<a href="${u.website}" target="_blank" rel="noopener" style="color:var(--color-green-primary);">${u.website}</a>`;
+          }
+        }
+
+        const artRes = await fetch(`/api/artworks/artist/${artistId}`);
+        const artData = await artRes.json();
+        if (artData.success && artData.data) {
+          const grid = document.getElementById('artist-portfolio-grid');
+          if (grid) {
+            if (artData.data.length === 0) {
+              grid.innerHTML = '<div style="grid-column:1/-1; color:var(--text-muted); padding:32px;">No approved works on public display currently.</div>';
+            } else {
+              grid.innerHTML = artData.data.map(art => `
+                <div class="artwork-card">
+                  <div class="artwork-card-img-wrapper">
+                    <a href="/artwork.html?id=${art.id}">
+                      <img src="${art.thumbnailUrl || art.imageUrl}" alt="${art.title}" class="artwork-card-img">
+                    </a>
+                  </div>
+                  <div class="artwork-card-body">
+                    <span class="artwork-card-category">${art.category ? art.category.name : 'Fine Art'}</span>
+                    <h3 class="artwork-card-title"><a href="/artwork.html?id=${art.id}">${art.title}</a></h3>
+                    <div style="font-size:0.8125rem; color:var(--text-muted); margin-bottom:8px;">${art.medium || ''}</div>
+                    <div class="artwork-card-footer">
+                      <span class="price-final">${App.formatCurrency(art.finalPrice)}</span>
+                      <a href="/artwork.html?id=${art.id}" class="btn btn-sm btn-outline-green">Inspect</a>
+                    </div>
+                  </div>
+                </div>
+              `).join('');
+            }
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Studio Dashboard &bull; Online Art Platform</title>
+  <meta name="description" content="Manage studio artwork inventory, exhibition submissions, live auctions, and direct sales.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-badge"></span>
+        <span>VERDANT</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-left: 4px; border-left: 1px solid var(--border-medium); padding-left: 8px;">ART EXHIBITION</span>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu">&#9776;</button>
+
+      <ul class="nav-links">
+        <li><a href="/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="/exhibitions.html" class="nav-link">Virtual Exhibitions</a></li>
+        <li><a href="/auctions.html" class="nav-link">Live Auctions</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Artist Dashboard Main -->
+  <main class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-16);">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-6); flex-wrap: wrap; gap: 12px;">
+      <div>
+        <h1 style="font-size: 1.875rem; margin-bottom: 4px;">Artist Studio Console</h1>
+        <p style="color: var(--text-secondary);">Manage your artwork catalog, exhibition entries, pricing discounts, and studio earnings.</p>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button id="open-upload-modal-btn" class="btn btn-primary">+ Upload New Artwork</button>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Artworks</div>
+        <div class="stat-value" id="stat-total-artworks">0</div>
+        <div class="stat-subtext">In studio catalog</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Approved &amp; Live</div>
+        <div class="stat-value" id="stat-approved-artworks" style="color: var(--color-green-primary);">0</div>
+        <div class="stat-subtext">Active in public gallery</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Review</div>
+        <div class="stat-value" id="stat-pending-artworks" style="color: #D97706;">0</div>
+        <div class="stat-subtext">In curation queue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Studio Earnings</div>
+        <div class="stat-value" id="stat-total-earnings" style="color: var(--color-green-primary);">$0.00</div>
+        <div class="stat-subtext">Net verified payouts</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-target="tab-artworks">Artwork Catalog &amp; Listings</button>
+      <button class="tab-btn" data-target="tab-submissions">Exhibition Submissions</button>
+      <button class="tab-btn" data-target="tab-sales">Sales &amp; Settlements</button>
+    </div>
+
+    <!-- Tab 1: Artworks Table -->
+    <div class="tab-pane active" id="tab-artworks">
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Artwork Details</th>
+              <th>Category</th>
+              <th>Price &amp; Discount</th>
+              <th>Status</th>
+              <th>Views</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="artist-artworks-tbody">
+            <tr><td colspan="7" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading artwork listings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Exhibition Submissions -->
+    <div class="tab-pane" id="tab-submissions">
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Exhibition Hall</th>
+              <th>Submitted Artwork</th>
+              <th>Date Submitted</th>
+              <th>Curation Status</th>
+              <th>Curator Feedback</th>
+            </tr>
+          </thead>
+          <tbody id="artist-submissions-tbody">
+            <tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading submissions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Sales Ledger -->
+    <div class="tab-pane" id="tab-sales">
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Acquisition Date</th>
+              <th>Artwork</th>
+              <th>Acquired By (Collector)</th>
+              <th>Gross Amount</th>
+              <th>Net Studio Payout</th>
+            </tr>
+          </thead>
+          <tbody id="artist-sales-tbody">
+            <tr><td colspan="6" style="text-align: center; padding: 24px; color: var(--text-muted);">Loading sales records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Upload Artwork Modal -->
+  <div class="modal-backdrop" id="upload-artwork-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Upload &amp; List New Artwork</h3>
+        <button class="modal-close-btn" id="close-upload-modal-btn">&times;</button>
+      </div>
+      <form id="upload-artwork-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="artwork-title-input">Artwork Title *</label>
+            <input type="text" id="artwork-title-input" class="form-input" required placeholder="e.g. Whispering Horizon No. 4">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="artwork-category-select">Medium / Category *</label>
+              <select id="artwork-category-select" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artwork-year-input">Year Created</label>
+              <input type="number" id="artwork-year-input" class="form-input" value="2024">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="artwork-medium-input">Specific Materials / Medium</label>
+              <input type="text" id="artwork-medium-input" class="form-input" placeholder="e.g. Oil on Belgian linen">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artwork-dimensions-input">Dimensions</label>
+              <input type="text" id="artwork-dimensions-input" class="form-input" placeholder="e.g. 80 x 100 cm">
+            </div>
+          </div>
+
+          <!-- Image File Upload or URL -->
+          <div class="form-group">
+            <label class="form-label">Artwork Image (JPEG, PNG, WebP) *</label>
+            <input type="file" id="artwork-file-input" class="form-input" accept="image/jpeg,image/png,image/webp">
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin: 4px 0;">Or paste direct image URL below:</div>
+            <input type="text" id="artwork-image-url-input" class="form-input" required placeholder="https://... or uploaded image path">
+            <div id="artwork-upload-preview" style="margin-top: 8px;"></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="artwork-price-input">Original Price ($ USD) *</label>
+              <input type="number" id="artwork-price-input" class="form-input" required min="1" step="any" placeholder="e.g. 1800">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="artwork-discount-input">Optional Discount (%)</label>
+              <input type="number" id="artwork-discount-input" class="form-input" min="0" max="90" value="0" placeholder="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="artwork-desc-input">Artist Statement / Artwork Description</label>
+            <textarea id="artwork-desc-input" class="form-textarea" placeholder="Describe the conceptual background, technique, and materials used..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('upload-artwork-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" id="upload-submit-btn" class="btn btn-primary">Submit Artwork for Curation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Auction Modal -->
+  <div class="modal-backdrop" id="create-auction-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Launch Live Artwork Auction</h3>
+        <button class="modal-close-btn" id="close-auction-modal-btn">&times;</button>
+      </div>
+      <form id="create-auction-form">
+        <input type="hidden" id="auction-artwork-id-input">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="auction-title-input">Auction Title *</label>
+            <input type="text" id="auction-title-input" class="form-input" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="auction-start-price-input">Starting Bid ($ USD) *</label>
+              <input type="number" id="auction-start-price-input" class="form-input" required min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="auction-reserve-price-input">Optional Reserve Price ($ USD)</label>
+              <input type="number" id="auction-reserve-price-input" class="form-input" placeholder="Optional minimum">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="auction-min-incr-input">Min. Bid Increment ($)</label>
+              <input type="number" id="auction-min-incr-input" class="form-input" value="25" min="5">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="auction-duration-select">Auction Duration</label>
+              <select id="auction-duration-select" class="form-select">
+                <option value="24">24 Hours</option>
+                <option value="48" selected>48 Hours (2 Days)</option>
+                <option value="72">72 Hours (3 Days)</option>
+                <option value="168">7 Days</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="auction-desc-input">Special Auction Notes</label>
+            <textarea id="auction-desc-input" class="form-textarea" placeholder="Include any framing details, certificates, or bidding context..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('create-auction-modal').classList.remove('open')">Cancel</button>
+          <button type="submit" id="create-auction-submit-btn" class="btn btn-primary">Launch Live Auction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Verdant Art Exhibition Platform.</span>
+      <span>Minimal Green &amp; Monochrome Design System</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/artist-dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ArtistDashboard.init();
+    });
+  </script>
+</body>
+</html>

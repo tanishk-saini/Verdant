@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &bull; Online Art Platform</title>
+  <meta name="description" content="Sign in to your Verdant art exhibition and collection account.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="background-color: var(--bg-secondary);">
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-badge"></span>
+        <span>VERDANT</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-left: 4px; border-left: 1px solid var(--border-medium); padding-left: 8px;">ART EXHIBITION</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/register.html" class="btn btn-sm btn-outline">Join Platform</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Main -->
+  <main class="container" style="padding-top: var(--space-12); padding-bottom: var(--space-16); max-width: 480px;">
+    <div style="background-color: var(--bg-primary); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: var(--space-8); box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+      
+      <div style="text-align: center; margin-bottom: var(--space-6);">
+        <h1 style="font-size: 1.5rem; margin-bottom: 4px;">Sign In to Verdant</h1>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Access your artist studio, collector desk, or curation console.</p>
+      </div>
+
+      <!-- Demo Quick Fill Buttons -->
+      <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 20px;">
+        <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; text-align: center;">
+          Quick Demo Accounts (1-Click Fill)
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+          <button type="button" class="btn btn-sm btn-outline" onclick="Auth.fillDemo('admin@artexhibition.com', 'admin123')">Admin</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="Auth.fillDemo('elena.rostova@art.com', 'password123')">Artist</button>
+          <button type="button" class="btn btn-sm btn-outline" onclick="Auth.fillDemo('david.miller@art.com', 'password123')">Collector</button>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address *</label>
+          <input type="email" id="email" class="form-input" required placeholder="name@domain.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password *</label>
+          <input type="password" id="password" class="form-input" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-lg btn-primary" style="width: 100%; margin-top: 8px;">
+          Sign In
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: var(--space-6); font-size: 0.875rem; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: var(--space-4);">
+        Don't have an account yet? <a href="/register.html" style="color: var(--color-green-primary); font-weight: 600;">Create account</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Verdant Art Exhibition Platform.</span>
+      <span>Minimal Green &amp; Monochrome Design System</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.initLogin();
+    });
+  </script>
+</body>
+</html>

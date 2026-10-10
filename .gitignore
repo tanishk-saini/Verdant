@@ -1,0 +1,141 @@
+# ==============================================================================
+# .gitignore - Root Repository
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables & Secret Configuration Files
+# ------------------------------------------------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+!.env.template
+
+application-local.yml
+application-local.yaml
+application-local.properties
+application-secret*.yml
+application-secret*.yaml
+application-secret*.properties
+secret*.yml
+secret*.yaml
+secret*.properties
+secrets.yml
+secrets.properties
+
+credentials.json
+service-account*.json
+client_secret*.json
+
+*.key
+*.pem
+*.pkcs12
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.cer
+*.crt
+id_rsa*
+id_ecdsa*
+id_ed25519*
+
+# ------------------------------------------------------------------------------
+# 2. Local Database & Runtime State
+# ------------------------------------------------------------------------------
+*.mv.db
+*.trace.db
+*.db
+*.sqlite
+*.sqlite3
+*.h2.db
+
+**/data/*
+!**/data/.gitkeep
+
+# ------------------------------------------------------------------------------
+# 3. User Uploads & Media Files
+# ------------------------------------------------------------------------------
+**/uploads/*
+!**/uploads/.gitkeep
+
+# ------------------------------------------------------------------------------
+# 4. Build Artifacts & Compiled Binaries (Maven)
+# ------------------------------------------------------------------------------
+**/target/
+**/target/*
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Bundled local Maven distributions
+**/apache-maven-*/
+
+# ------------------------------------------------------------------------------
+# 5. IDE & Editor Configuration
+# ------------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+
+.vscode/
+*.code-workspace
+
+.classpath
+.project
+.settings/
+bin/
+.metadata/
+
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------------------------------------------
+# 6. Operating System Files
+# ------------------------------------------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+*~
+.directory
+
+# ------------------------------------------------------------------------------
+# 7. Log Files & Crash Dumps
+# ------------------------------------------------------------------------------
+*.log
+logs/
+hs_err_pid*
+replay_pid*

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdant &mdash; Online Art Exhibition & Curated Gallery</title>
+  <meta name="description" content="Discover original contemporary paintings, sculptures, fine art photography, and virtual curated exhibitions. Direct acquisition and live auctions.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-badge"></span>
+        <span>VERDANT</span>
+        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-left: 4px; border-left: 1px solid var(--border-medium); padding-left: 8px;">ART EXHIBITION</span>
+      </a>
+
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu">&#9776;</button>
+
+      <ul class="nav-links">
+        <li><a href="/gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="/exhibitions.html" class="nav-link">Virtual Exhibitions</a></li>
+        <li><a href="/auctions.html" class="nav-link">Live Auctions</a></li>
+      </ul>
+
+      <div class="nav-actions" id="nav-actions">
+        <!-- Dynamic Auth Actions injected by app.js -->
+        <a href="/login.html" class="btn btn-sm btn-outline">Sign In</a>
+        <a href="/register.html" class="btn btn-sm btn-primary">Join Platform</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-subtitle">CURATED CONTEMPORARY ART PLATFORM</div>
+      <h1 class="hero-title">Experience virtual exhibitions and acquire unique original artworks.</h1>
+      <p class="hero-desc">
+        A minimal, transparent platform connecting verified international artists with collectors. Explore scheduled virtual gallery halls, direct studio acquisitions, and live transparent auctions.
+      </p>
+      <div style="display: flex; gap: var(--space-3); flex-wrap: wrap;">
+        <a href="/gallery.html" class="btn btn-lg btn-primary">Explore Gallery &rarr;</a>
+        <a href="/exhibitions.html" class="btn btn-lg btn-outline">Enter Virtual Exhibitions</a>
+        <a href="/auctions.html" class="btn btn-lg btn-outline-green">Live Auctions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Platform Stats Strip -->
+  <section style="background-color: var(--bg-primary); border-bottom: 1px solid var(--border-subtle); padding: var(--space-6) 0;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); text-align: center;">
+        <div style="border-right: 1px solid var(--border-subtle); padding-right: var(--space-4);">
+          <div style="font-size: 1.75rem; font-weight: 700; color: var(--color-green-primary);" id="home-stat-artworks">12+</div>
+          <div style="font-size: 0.8125rem; color: var(--text-muted); text-transform: uppercase;">Curated Artworks</div>
+        </div>
+        <div style="border-right: 1px solid var(--border-subtle); padding-right: var(--space-4);">
+          <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary);" id="home-stat-exhibitions">3 Halls</div>
+          <div style="font-size: 0.8125rem; color: var(--text-muted); text-transform: uppercase;">Virtual Exhibitions</div>
+        </div>
+        <div style="border-right: 1px solid var(--border-subtle); padding-right: var(--space-4);">
+          <div style="font-size: 1.75rem; font-weight: 700; color: var(--color-green-primary);" id="home-stat-artists">4 Studios</div>
+          <div style="font-size: 0.8125rem; color: var(--text-muted); text-transform: uppercase;">Exhibiting Artists</div>
+        </div>
+        <div>
+          <div style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary);">100% Verified</div>
+          <div style="font-size: 0.8125rem; color: var(--text-muted); text-transform: uppercase;">Provenance & Ownership</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Curated Exhibition Spotlight -->
+  <section style="padding: var(--space-12) 0; background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-6);">
+        <div>
+          <span style="font-size: 0.8125rem; color: var(--color-green-primary); font-weight: 600; text-transform: uppercase;">FEATURED EXHIBITION</span>
+          <h2 style="margin-top: 4px;">Echoes of Nature: Contemporary Landscapes</h2>
+        </div>
+        <a href="/exhibitions.html" class="btn btn-sm btn-outline">All Exhibitions &rarr;</a>
+      </div>
+
+      <div style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr;">
+        <div style="background-color: #064e3b; min-height: 320px;">
+          <a href="/exhibition-detail.html?id=1">
+            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' width='100%' height='100%' style="display: block;">
+              <rect width='1200' height='600' fill='#064e3b'/>
+              <rect x='100' y='80' width='1000' height='440' fill='none' stroke='#047857' stroke-width='1' opacity='0.3'/>
+              <line x1='100' y1='300' x2='1100' y2='300' stroke='#047857' stroke-width='1' opacity='0.2'/>
+              <circle cx='950' cy='300' r='160' fill='#047857' opacity='0.25'/>
+              <text x='150' y='270' font-family='sans-serif' font-size='46' fill='#FFFFFF' font-weight='700'>Echoes of Nature</text>
+              <text x='150' y='340' font-family='sans-serif' font-size='22' fill='#047857' font-weight='400'>Contemporary Landscapes</text>
+              <rect x='150' y='380' width='160' height='36' rx='4' fill='#047857' opacity='0.3'/>
+              <text x='230' y='403' font-family='sans-serif' font-size='13' fill='#FFFFFF' font-weight='600' text-anchor='middle'>CURATED EXHIBITION</text>
+            </svg>
+          </a>
+        </div>
+        <div style="padding: var(--space-8); display: flex; flex-direction: column; justify-content: center;">
+          <span class="badge badge-active" style="align-self: flex-start; margin-bottom: var(--space-3);">Live Online Exhibition</span>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-4);">
+            An international virtual showcase investigating how modern painters, sculptors, and digital artists interpret organic terrain, atmospheric light, and planetary stillness.
+          </p>
+          <div style="border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); margin-top: var(--space-2); display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.8125rem; color: var(--text-muted);">Curated Hall Alpha &bull; 4 Selected Works</span>
+            <a href="/exhibition-detail.html?id=1" class="btn btn-primary">Enter Virtual Hall &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Artworks Grid Preview -->
+  <section style="padding: var(--space-12) 0;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-6);">
+        <div>
+          <span style="font-size: 0.8125rem; color: var(--color-green-primary); font-weight: 600; text-transform: uppercase;">DISCOVERY</span>
+          <h2 style="margin-top: 4px;">Recently Curated Artworks</h2>
+        </div>
+        <a href="/gallery.html" class="btn btn-sm btn-outline">View Complete Gallery &rarr;</a>
+      </div>
+
+      <div class="artwork-grid" id="home-artworks-grid">
+        <!-- Injected via Home script -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Auctions Highlight -->
+  <section style="padding: var(--space-12) 0; background-color: var(--bg-secondary); border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-6);">
+        <div>
+          <span style="font-size: 0.8125rem; color: var(--color-green-primary); font-weight: 600; text-transform: uppercase;">REAL-TIME AUCTIONS</span>
+          <h2 style="margin-top: 4px;">Live Art Bidding Room</h2>
+        </div>
+        <a href="/auctions.html" class="btn btn-sm btn-outline-green">All Auctions &rarr;</a>
+      </div>
+
+      <div class="artwork-grid" id="home-auctions-grid">
+        <!-- Injected via Home script -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: var(--space-2);">
+          <span class="brand-badge"></span>
+          <span>VERDANT</span>
+        </div>
+        <p style="font-size: 0.8125rem; color: var(--text-muted);">
+          A dedicated platform for online contemporary art exhibitions, transparent pricing, verified artist studios, and curated private collection management.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="/gallery.html">Browse Artworks</a></li>
+          <li><a href="/exhibitions.html">Virtual Exhibitions</a></li>
+          <li><a href="/auctions.html">Live Auctions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>User Roles</h4>
+        <ul class="footer-links">
+          <li><a href="/artist-dashboard.html">Artist Studio</a></li>
+          <li><a href="/collector-dashboard.html">Collector Desk</a></li>
+          <li><a href="/admin-dashboard.html">Admin Curation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Security & Proof</h4>
+        <ul class="footer-links">
+          <li><a href="/login.html">Platform Sign In</a></li>
+          <li><a href="/register.html">Register Account</a></li>
+          <li><a href="/checkout.html">Simulated Gateway</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Verdant Art Exhibition Platform. All rights reserved.</span>
+      <span>Minimal Green &amp; Monochrome Design System</span>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load 4 curated artworks for home preview
+      try {
+        const res = await fetch('/api/artworks?size=4&sortBy=newest');
+        const data = await res.json();
+        if (data.success && data.data && data.data.content) {
+          const grid = document.getElementById('home-artworks-grid');
+          if (grid) {
+            grid.innerHTML = data.data.content.map(art => `
+              <div class="artwork-card">
+                <div class="artwork-card-img-wrapper">
+                  <a href="/artwork.html?id=${art.id}">
+                    <img src="${art.thumbnailUrl || art.imageUrl}" alt="${art.title}" class="artwork-card-img">
+                  </a>
+                </div>
+                <div class="artwork-card-body">
+                  <span class="artwork-card-category">${art.category ? art.category.name : 'Fine Art'}</span>
+                  <h3 class="artwork-card-title"><a href="/artwork.html?id=${art.id}">${art.title}</a></h3>
+                  <div class="artwork-card-artist">${art.artist.fullName}</div>
+                  <div class="artwork-card-footer">
+                    <span class="price-final">${App.formatCurrency(art.finalPrice)}</span>
+                    <a href="/artwork.html?id=${art.id}" class="btn btn-sm btn-outline-green">Details</a>
+                  </div>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+      } catch (e) {}
+
+      // Load active auctions for home preview
+      try {
+        const aRes = await fetch('/api/auctions');
+        const aData = await aRes.json();
+        if (aData.success && aData.data) {
+          const grid = document.getElementById('home-auctions-grid');
+          if (grid && aData.data.length > 0) {
+            grid.innerHTML = aData.data.slice(0, 2).map(auc => `
+              <div class="artwork-card">
+                <div class="artwork-card-img-wrapper">
+                  <a href="/auction-detail.html?id=${auc.id}">
+                    <img src="${auc.artwork.thumbnailUrl || auc.artwork.imageUrl}" alt="${auc.title}" class="artwork-card-img">
+                  </a>
+                  <span class="badge badge-auction" style="position: absolute; top: 12px; left: 12px;">LIVE AUCTION</span>
+                </div>
+                <div class="artwork-card-body">
+                  <h3 class="artwork-card-title"><a href="/auction-detail.html?id=${auc.id}">${auc.title}</a></h3>
+                  <div class="artwork-card-artist">By ${auc.artwork.artist.fullName}</div>
+                  <div style="background-color: var(--bg-secondary); padding: 8px 12px; border-radius: var(--radius-sm); margin: 8px 0; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.8125rem; color:var(--text-muted);">Current Bid:</span>
+                    <strong style="color:var(--color-green-primary); font-size:1.125rem;">${App.formatCurrency(auc.currentHighestBid || auc.startingPrice)}</strong>
+                  </div>
+                  <div class="artwork-card-footer">
+                    <span style="font-size:0.75rem; color:var(--text-muted);">${auc.bidCount} bids placed</span>
+                    <a href="/auction-detail.html?id=${auc.id}" class="btn btn-sm btn-primary">Enter Room &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
