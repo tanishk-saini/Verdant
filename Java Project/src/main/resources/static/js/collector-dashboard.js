@@ -197,9 +197,14 @@ const CollectorDashboard = {
         <td>${p.seller.fullName}</td>
         <td style="font-weight: 700;">${App.formatCurrency(p.pricePaid)}</td>
         <td>
-          <a href="/checkout.html?artworkId=${p.artwork.id}" onclick="CollectorDashboard.viewReceipt('${p.orderNumber}'); return false;" class="btn btn-sm btn-outline">
-            Receipt
-          </a>
+          <div style="display: flex; gap: 6px;">
+            <a href="/checkout.html?artworkId=${p.artwork.id}" onclick="CollectorDashboard.viewReceipt('${p.orderNumber}'); return false;" class="btn btn-sm btn-outline">
+              Receipt
+            </a>
+            <a href="/certificate/${p.orderNumber}" target="_blank" class="btn btn-sm btn-primary">
+              Certificate
+            </a>
+          </div>
         </td>
       </tr>
     `).join('');

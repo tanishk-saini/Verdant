@@ -99,4 +99,70 @@ public class AnalyticsDto {
         public long getUnreadMessages() { return unreadMessages; }
         public void setUnreadMessages(long unreadMessages) { this.unreadMessages = unreadMessages; }
     }
+
+    public static class CategoryBreakdown {
+        private Long categoryId;
+        private String categoryName;
+        private long artworkCount;
+        private long approvedCount;
+        private BigDecimal averagePrice;
+        private long totalViews;
+
+        public CategoryBreakdown() {}
+
+        public Long getCategoryId() { return categoryId; }
+        public void setCategoryId(Long categoryId) { this.categoryId = categoryId; }
+        public String getCategoryName() { return categoryName; }
+        public void setCategoryName(String categoryName) { this.categoryName = categoryName; }
+        public long getArtworkCount() { return artworkCount; }
+        public void setArtworkCount(long artworkCount) { this.artworkCount = artworkCount; }
+        public long getApprovedCount() { return approvedCount; }
+        public void setApprovedCount(long approvedCount) { this.approvedCount = approvedCount; }
+        public BigDecimal getAveragePrice() { return averagePrice; }
+        public void setAveragePrice(BigDecimal averagePrice) { this.averagePrice = averagePrice; }
+        public long getTotalViews() { return totalViews; }
+        public void setTotalViews(long totalViews) { this.totalViews = totalViews; }
+    }
+
+    public static class TopArtistStats {
+        private Long artistId;
+        private String fullName;
+        private String location;
+        private long artworksCount;
+        private long salesCount;
+        private BigDecimal totalEarnings;
+
+        public TopArtistStats() {}
+
+        public Long getArtistId() { return artistId; }
+        public void setArtistId(Long artistId) { this.artistId = artistId; }
+        public String getFullName() { return fullName; }
+        public void setFullName(String fullName) { this.fullName = fullName; }
+        public String getLocation() { return location; }
+        public void setLocation(String location) { this.location = location; }
+        public long getArtworksCount() { return artworksCount; }
+        public void setArtworksCount(long artworksCount) { this.artworksCount = artworksCount; }
+        public long getSalesCount() { return salesCount; }
+        public void setSalesCount(long salesCount) { this.salesCount = salesCount; }
+        public BigDecimal getTotalEarnings() { return totalEarnings; }
+        public void setTotalEarnings(BigDecimal totalEarnings) { this.totalEarnings = totalEarnings; }
+    }
+
+    public static class PlatformOverview {
+        private long approvedArtworks;
+        private long activeExhibitions;
+        private long activeAuctions;
+        private long artistStudios;
+
+        public PlatformOverview() {}
+
+        public long getApprovedArtworks() { return approvedArtworks; }
+        public void setApprovedArtworks(long approvedArtworks) { this.approvedArtworks = approvedArtworks; }
+        public long getActiveExhibitions() { return activeExhibitions; }
+        public void setActiveExhibitions(long activeExhibitions) { this.activeExhibitions = activeExhibitions; }
+        public long getActiveAuctions() { return activeAuctions; }
+        public void setActiveAuctions(long activeAuctions) { this.activeAuctions = activeAuctions; }
+        public long getArtistStudios() { return artistStudios; }
+        public void setArtistStudios(long artistStudios) { this.artistStudios = artistStudios; }
+    }
 }

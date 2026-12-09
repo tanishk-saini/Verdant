@@ -1,7 +1,16 @@
 package com.artexhibition.model;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "exhibitions")
@@ -17,10 +26,12 @@ public class Exhibition {
     @Column(length = 2000)
     private String description;
 
-    @Column(length = 4000)
+    @Lob
+    @Column(length = 16777216)
     private String curatorStatement;
 
-    @Column(nullable = false, length = 30000)
+    @Lob
+    @Column(nullable = false, length = 16777216)
     private String coverImageUrl;
 
     @Column(nullable = false)
@@ -38,7 +49,8 @@ public class Exhibition {
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    public Exhibition() {}
+    public Exhibition() {
+    }
 
     public Long getId() {
         return id;

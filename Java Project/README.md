@@ -1,6 +1,6 @@
-# Verdant — Online Art Exhibition & Acquisition Platform
+# Verdant — Java Full-Stack Online Art Exhibition & Acquisition Platform
 
-A complete, production-grade Online Art Exhibition Platform built with **Java 21+**, **Spring Boot 3**, **Spring Data JPA**, **Spring Security**, and a lightweight, responsive **Vanilla HTML5/CSS3/JavaScript** frontend.
+A complete **Java Full-Stack** Online Art Exhibition Platform built with **Java 21+**, **Spring Boot 3**, **Spring JDBC (`JdbcTemplate`)**, **Spring Data JPA**, **Spring Security**, **Thymeleaf**, **MySQL / MariaDB**, and a responsive **HTML5/CSS3/JavaScript** frontend.
 
 Designed with a minimal **green, black, and white** color palette and typography-first layout that places the artworks at the visual center.
 
@@ -82,22 +82,32 @@ java -jar target/online-art-exhibition-1.0.0.jar
 
 ---
 
-## Database Configuration
+## Database Configuration (MySQL / MariaDB Primary + JDBC)
 
-### Option A: Default Local H2 File Database
-No configuration needed. Automatically creates database files at `./data/artexhibition.mv.db`.
-H2 Web Console is available at `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:file:./data/artexhibition`, Username: `sa`, Password: empty).
-
-### Option B: Production PostgreSQL
-To use a managed PostgreSQL database, set environment variables or run with the `postgres` Spring profile:
-
-```bash
-export SPRING_PROFILES_ACTIVE=postgres
-export SPRING_DATASOURCE_URL=jdbc:postgresql://your-db-host:5432/artexhibition
-export SPRING_DATASOURCE_USERNAME=your_username
-export SPRING_DATASOURCE_PASSWORD=your_password
-java -jar target/online-art-exhibition-1.0.0.jar
+### Option A: MySQL / MariaDB (Default `mysql` profile)
+1. Grant/create the schema and least-privilege user in MySQL or MariaDB (see [mysql-schema.sql](src/main/resources/db/mysql-schema.sql)):
+```sql
+CREATE DATABASE IF NOT EXISTS artexhibition CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'artexhibition_user'@'localhost' IDENTIFIED BY 'your_mysql_password';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES ON artexhibition.* TO 'artexhibition_user'@'localhost';
+FLUSH PRIVILEGES;
 ```
+2. Set environment variables (or copy `.env.example` to `.env`):
+```powershell
+$env:SPRING_PROFILES_ACTIVE="mysql"
+$env:DB_URL="jdbc:mysql://localhost:3306/artexhibition?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:DB_USERNAME="artexhibition_user"
+$env:DB_PASSWORD="your_mysql_password"
+.\mvnw.cmd spring-boot:run
+```
+
+### Option B: Local H2 Fallback (`h2` profile, MySQL compatibility mode)
+For quick offline testing without a running MySQL server:
+```powershell
+$env:SPRING_PROFILES_ACTIVE="h2"
+.\mvnw.cmd spring-boot:run
+```
+H2 Web Console is available at `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:file:./data/artexhibition;MODE=MySQL`).
 
 ---
 
@@ -150,19 +160,20 @@ git push -u origin main
 src/main/java/com/artexhibition/
 ├── ArtExhibitionApplication.java       # Main entry point
 ├── config/                             # Security, MVC resource handler, Schedulers, Data seed
-├── controller/                         # REST API endpoints
+├── controller/                         # REST API endpoints & Thymeleaf MVC CertificateController
+├── dao/                                # Spring JDBC DAOs (JdbcTemplate native SQL & telemetry)
 ├── dto/                                # Request & Response transfer objects with validation
 ├── exception/                          # Global exception handler & custom exceptions
-├── model/                              # Relational JPA entities
+├── model/                              # MySQL-compatible relational JPA entities
 ├── repository/                         # Spring Data JPA repositories with query methods
 ├── security/                           # Custom UserDetails, AuthManager, RBAC
 └── service/                            # Transactional business logic, auctions, payments, storage
 
 src/main/resources/
-├── application.yml                     # Default configuration
-├── application-postgres.yml            # PostgreSQL profile configuration
-└── static/                             # Lightweight Vanilla HTML/CSS/JS frontend
-    ├── css/style.css                   # Minimal green, black, white design system
-    ├── js/                             # Modular JavaScript controllers
-    └── *.html                          # Responsive HTML5 views
+├── application.yml                     # Base configuration (defaults to mysql profile)
+├── application-mysql.yml               # MySQL / MariaDB HikariCP & dialect configuration
+├── application-h2.yml                  # H2 MySQL-mode fallback profile
+├── db/mysql-schema.sql                 # Reference MySQL schema, foreign keys & indexes
+├── templates/certificate.html          # Server-rendered Thymeleaf Provenance Certificate
+└── static/                             # HTML5/CSS3/JS gallery & role dashboards
 ```

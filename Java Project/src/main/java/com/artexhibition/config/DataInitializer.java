@@ -5,6 +5,7 @@ import com.artexhibition.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -62,6 +63,7 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     @Override
+    @Transactional
     public void run(String... args) {
         if (userRepository.count() > 0) {
             return; // Data already initialized
@@ -402,7 +404,7 @@ public class DataInitializer implements CommandLineRunner {
                 + "<rect x='640' y='535' width='100' height='22' rx='4' fill='" + accent + "' opacity='0.4'/>"
                 + "<text x='690' y='550' font-family='sans-serif' font-size='11' fill='#FFFFFF' font-weight='600' text-anchor='middle'>" + escapeXml(tag) + "</text>"
                 + "</svg>";
-        return "data:image/svg+xml;utf8," + java.net.URLEncoder.encode(svg, java.nio.charset.StandardCharsets.UTF_8);
+        return encodeSvgDataUri(svg);
     }
 
     private String createCoverSvg(String title, String subtitle, String bg, String accent) {
@@ -416,7 +418,7 @@ public class DataInitializer implements CommandLineRunner {
                 + "<rect x='150' y='380' width='160' height='36' rx='4' fill='" + accent + "' opacity='0.3'/>"
                 + "<text x='230' y='403' font-family='sans-serif' font-size='13' fill='#FFFFFF' font-weight='600' text-anchor='middle'>CURATED EXHIBITION</text>"
                 + "</svg>";
-        return "data:image/svg+xml;utf8," + java.net.URLEncoder.encode(svg, java.nio.charset.StandardCharsets.UTF_8);
+        return encodeSvgDataUri(svg);
     }
 
     private String createAvatarSvg(String initials, String bg) {
@@ -424,7 +426,12 @@ public class DataInitializer implements CommandLineRunner {
                 + "<rect width='100' height='100' rx='50' fill='" + bg + "'/>"
                 + "<text x='50' y='60' font-family='sans-serif' font-size='36' fill='#FFFFFF' font-weight='600' text-anchor='middle'>" + initials + "</text>"
                 + "</svg>";
-        return "data:image/svg+xml;utf8," + java.net.URLEncoder.encode(svg, java.nio.charset.StandardCharsets.UTF_8);
+        return encodeSvgDataUri(svg);
+    }
+
+    private String encodeSvgDataUri(String svg) {
+        // URLEncoder encodes spaces as '+' for form data, which browsers treat literally in data: URIs
+        return "data:image/svg+xml;utf8," + java.net.URLEncoder.encode(svg, java.nio.charset.StandardCharsets.UTF_8).replace("+", "%20");
     }
 
     private String escapeXml(String s) {

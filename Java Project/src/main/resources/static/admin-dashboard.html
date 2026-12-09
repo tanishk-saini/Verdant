@@ -93,6 +93,7 @@
       <button class="tab-btn" data-target="tab-submissions-mgmt">Artist Submissions</button>
       <button class="tab-btn" data-target="tab-users-mgmt">User Accounts</button>
       <button class="tab-btn" data-target="tab-transactions">Transaction Ledger</button>
+      <button class="tab-btn" data-target="tab-jdbc-insights">JDBC &amp; DB Insights</button>
       <button class="tab-btn" data-target="tab-announcements">Announcements</button>
       <button class="tab-btn" data-target="tab-settings">System Settings</button>
     </div>
@@ -227,7 +228,60 @@
       </div>
     </div>
 
-    <!-- Tab 6: Announcements -->
+    <!-- Tab 6: JDBC & MySQL Live Insights -->
+    <div class="tab-pane" id="tab-jdbc-insights">
+      <div style="margin-bottom: var(--space-4);">
+        <h3 style="font-size: 1.125rem;">Live JDBC &amp; MySQL Database Telemetry</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin: 0;">Native SQL aggregations and connection metadata powered by Spring <code>JdbcTemplate</code>.</p>
+      </div>
+
+      <div id="db-telemetry-card" style="background-color: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 20px; border-radius: var(--radius-sm); margin-bottom: var(--space-6);">
+        Loading database telemetry...
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--space-6);">
+        <div>
+          <h4 style="margin-bottom: 12px;">Category Breakdown (SQL GROUP BY)</h4>
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Total</th>
+                  <th>Approved</th>
+                  <th>Avg Price</th>
+                  <th>Views</th>
+                </tr>
+              </thead>
+              <tbody id="jdbc-categories-tbody">
+                <tr><td colspan="5" style="text-align:center; padding:16px; color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="margin-bottom: 12px;">Top Artists Leaderboard (SQL JOIN)</h4>
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Artist</th>
+                  <th>Works</th>
+                  <th>Sales</th>
+                  <th>Net Earnings</th>
+                </tr>
+              </thead>
+              <tbody id="jdbc-top-artists-tbody">
+                <tr><td colspan="4" style="text-align:center; padding:16px; color:var(--text-muted);">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 7: Announcements -->
     <div class="tab-pane" id="tab-announcements">
       <div style="max-width: 600px; background-color: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 24px; border-radius: var(--radius-sm);">
         <h3 style="font-size: 1.125rem; margin-bottom: 8px;">Broadcast Platform Announcement</h3>

@@ -19,7 +19,8 @@ public class Message {
     @JoinColumn(name = "sender_id", nullable = false)
     private User sender;
 
-    @Column(nullable = false, length = 4000)
+    @Lob
+    @Column(nullable = false, length = 16777216)
     private String content;
 
     @Column(nullable = false)

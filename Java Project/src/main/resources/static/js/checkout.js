@@ -46,7 +46,7 @@ const Checkout = {
         App.showToast('Artwork not found', 'error');
         setTimeout(() => window.location.href = '/gallery.html', 1000);
       }
-    } catch (e) {}
+    } catch (e) { }
   },
 
   async loadNegotiatedOffer(offerId) {
@@ -71,7 +71,7 @@ const Checkout = {
         }
       }
       App.showToast('Could not load negotiated offer details', 'error');
-    } catch (e) {}
+    } catch (e) { }
   },
 
   prefillUserInfo() {
@@ -266,8 +266,9 @@ const Checkout = {
           </div>
         </div>
 
-        <div style="display: flex; gap: 12px; justify-content: center;">
-          <a href="/collector-dashboard.html" class="btn btn-primary">Go to My Collection</a>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="/certificate/${purchase.orderNumber}" target="_blank" class="btn btn-primary">Official Provenance Certificate</a>
+          <a href="/collector-dashboard.html" class="btn btn-outline">Go to My Collection</a>
           <button onclick="window.print()" class="btn btn-outline">Print Receipt</button>
           <a href="/gallery.html" class="btn btn-outline">Browse Gallery</a>
         </div>

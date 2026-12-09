@@ -194,6 +194,21 @@
   <script src="/js/app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
+      // Load live platform stats via Spring JDBC overview endpoint
+      try {
+        const sRes = await fetch('/api/system/overview');
+        const sData = await sRes.json();
+        if (sData.success && sData.data) {
+          const ov = sData.data;
+          const artEl = document.getElementById('home-stat-artworks');
+          const exEl = document.getElementById('home-stat-exhibitions');
+          const studEl = document.getElementById('home-stat-artists');
+          if (artEl) artEl.textContent = `${ov.approvedArtworks}`;
+          if (exEl) exEl.textContent = `${ov.activeExhibitions} Halls`;
+          if (studEl) studEl.textContent = `${ov.artistStudios} Studios`;
+        }
+      } catch (e) {}
+
       // Load 4 curated artworks for home preview
       try {
         const res = await fetch('/api/artworks?size=4&sortBy=newest');

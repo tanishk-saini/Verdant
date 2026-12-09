@@ -1,5 +1,6 @@
 package com.artexhibition.service;
 
+import com.artexhibition.dao.ArtworkJdbcDao;
 import com.artexhibition.dto.ArtworkDto;
 import com.artexhibition.exception.BadRequestException;
 import com.artexhibition.exception.ForbiddenException;
@@ -21,10 +22,16 @@ public class ArtworkService {
 
     private final ArtworkRepository artworkRepository;
     private final CategoryRepository categoryRepository;
+    private final ArtworkJdbcDao artworkJdbcDao;
 
-    public ArtworkService(ArtworkRepository artworkRepository, CategoryRepository categoryRepository) {
+    public ArtworkService(
+            ArtworkRepository artworkRepository,
+            CategoryRepository categoryRepository,
+            ArtworkJdbcDao artworkJdbcDao
+    ) {
         this.artworkRepository = artworkRepository;
         this.categoryRepository = categoryRepository;
+        this.artworkJdbcDao = artworkJdbcDao;
     }
 
     @Transactional
@@ -154,8 +161,9 @@ public class ArtworkService {
     @Transactional
     public Artwork viewArtworkDetails(Long id) {
         Artwork artwork = getArtworkById(id);
+        artworkJdbcDao.incrementViewsAtomic(id);
         artwork.setViewsCount(artwork.getViewsCount() + 1);
-        return artworkRepository.save(artwork);
+        return artwork;
     }
 
     public Page<Artwork> getGalleryArtworks(

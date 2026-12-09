@@ -25,6 +25,7 @@ const AdminDashboard = {
     await this.loadPendingSubmissions();
     await this.loadPurchases();
     await this.loadSettings();
+    await this.loadJdbcInsights();
 
     this.setupNewExhibitionModal();
     this.setupAnnouncementForm();
@@ -334,6 +335,61 @@ const AdminDashboard = {
             </div>
           `).join('');
         }
+      }
+    } catch (e) {}
+  },
+
+  async loadJdbcInsights() {
+    try {
+      const [dbRes, catRes, artistRes] = await Promise.all([
+        fetch('/api/system/db-status'),
+        fetch('/api/admin/analytics/categories'),
+        fetch('/api/admin/analytics/top-artists?limit=5')
+      ]);
+
+      const dbData = await dbRes.json();
+      const telemetryCard = document.getElementById('db-telemetry-card');
+      if (telemetryCard && dbData.success && dbData.data) {
+        const info = dbData.data;
+        const counts = info.tableCounts || {};
+        telemetryCard.innerHTML = `
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px;">
+            <div><span style="font-size:0.75rem; color:var(--text-muted); display:block;">Engine</span><strong>${info.databaseProduct || 'Unknown'} ${info.databaseVersion || ''}</strong></div>
+            <div><span style="font-size:0.75rem; color:var(--text-muted); display:block;">JDBC Driver</span><strong>${info.driverName || 'Unknown'}</strong></div>
+            <div><span style="font-size:0.75rem; color:var(--text-muted); display:block;">Schema / Catalog</span><strong>${info.schemaCatalog || 'artexhibition'}</strong></div>
+            <div><span style="font-size:0.75rem; color:var(--text-muted); display:block;">Connection Status</span><span class="badge badge-approved">${info.connected ? 'CONNECTED' : 'DISCONNECTED'}</span></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8125rem; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); padding-top: 10px;">
+            ${Object.entries(counts).map(([tbl, cnt]) => `<span><strong>${tbl}:</strong> ${cnt} rows</span>`).join(' &bull; ')}
+          </div>
+        `;
+      }
+
+      const catData = await catRes.json();
+      const catTbody = document.getElementById('jdbc-categories-tbody');
+      if (catTbody && catData.success && catData.data) {
+        catTbody.innerHTML = catData.data.map(c => `
+          <tr>
+            <td><strong>${c.categoryName}</strong></td>
+            <td>${c.artworkCount}</td>
+            <td>${c.approvedCount}</td>
+            <td>${App.formatCurrency(c.averagePrice)}</td>
+            <td>${c.totalViews}</td>
+          </tr>
+        `).join('');
+      }
+
+      const artistData = await artistRes.json();
+      const artistTbody = document.getElementById('jdbc-top-artists-tbody');
+      if (artistTbody && artistData.success && artistData.data) {
+        artistTbody.innerHTML = artistData.data.map(a => `
+          <tr>
+            <td><strong>${a.fullName}</strong><div style="font-size:0.75rem; color:var(--text-muted);">${a.location || ''}</div></td>
+            <td>${a.artworksCount}</td>
+            <td>${a.salesCount}</td>
+            <td style="font-weight:700; color:var(--color-green-primary);">${App.formatCurrency(a.totalEarnings)}</td>
+          </tr>
+        `).join('');
       }
     } catch (e) {}
   },

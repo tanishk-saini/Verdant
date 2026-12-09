@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="'Provenance Certificate - ' + ${purchase.orderNumber}">Provenance Certificate</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .certificate-shell {
+      max-width: 820px;
+      margin: 40px auto;
+      background: #ffffff;
+      border: 2px solid #064e3b;
+      padding: 40px;
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(6, 78, 59, 0.08);
+    }
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .cert-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 4px;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .cert-artwork-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+    }
+    .cert-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cert-meta-table th, .cert-meta-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .cert-meta-table th {
+      color: #6b7280;
+      font-weight: 600;
+      width: 38%;
+    }
+    .cert-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed #d1d5db;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .certificate-shell { border: 2px solid #064e3b; box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate-shell">
+    <div class="cert-header">
+      <div>
+        <span class="cert-badge">Official Provenance &amp; Acquisition Record</span>
+        <h1 style="margin: 10px 0 4px 0; font-size: 1.75rem; color: #111827;">Verdant Online Art Exhibition</h1>
+        <p style="margin: 0; color: #6b7280; font-size: 0.875rem;">
+          Java Full-Stack Verified Registry &bull; Order <strong th:text="${purchase.orderNumber}">ORD-0000</strong>
+        </p>
+      </div>
+      <div class="no-print" style="display: flex; gap: 8px;">
+        <button onclick="window.print()" class="btn btn-sm btn-primary">Print Certificate</button>
+        <a href="/collector-dashboard.html" class="btn btn-sm btn-outline">Back to Desk</a>
+      </div>
+    </div>
+
+    <div class="cert-grid">
+      <div>
+        <img th:src="${artwork.thumbnailUrl != null ? artwork.thumbnailUrl : artwork.imageUrl}"
+             th:alt="${artwork.title}"
+             class="cert-artwork-img">
+      </div>
+      <div>
+        <h2 style="margin: 0 0 12px 0; font-size: 1.4rem;" th:text="${artwork.title}">Artwork Title</h2>
+        <table class="cert-meta-table">
+          <tr>
+            <th>Original Artist</th>
+            <td th:text="${artwork.artist.fullName}">Artist Name</td>
+          </tr>
+          <tr>
+            <th>Medium &amp; Dimensions</th>
+            <td th:text="${(artwork.medium ?: 'Fine Art') + ' • ' + (artwork.dimensions ?: 'Original Size')}">Medium</td>
+          </tr>
+          <tr>
+            <th>Acquired By (Current Owner)</th>
+            <td th:text="${buyer.fullName + ' (' + buyer.email + ')'}">Buyer</td>
+          </tr>
+          <tr>
+            <th>Previous Seller</th>
+            <td th:text="${seller.fullName}">Seller</td>
+          </tr>
+          <tr>
+            <th>Acquisition Channel</th>
+            <td th:text="${purchase.purchaseType}">DIRECT_SALE</td>
+          </tr>
+          <tr>
+            <th>Settled Price</th>
+            <td style="font-weight: 700; color: #047857;" th:text="'$' + ${#numbers.formatDecimal(purchase.pricePaid, 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+          </tr>
+          <tr>
+            <th>Payment Reference</th>
+            <td th:text="${purchase.paymentReference + ' (' + purchase.paymentStatus + ')'}">REF</td>
+          </tr>
+          <tr>
+            <th>Acquisition Timestamp</th>
+            <td th:text="${#temporals.format(purchase.purchaseDate, 'yyyy-MM-dd HH:mm:ss')}">2026-01-01</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="cert-footer">
+      <span>Authenticated from Verdant relational ledger via Spring MVC &amp; Thymeleaf.</span>
+      <span>Order #<strong th:text="${purchase.orderNumber}">ORD</strong></span>
+    </div>
+  </div>
+</body>
+</html>

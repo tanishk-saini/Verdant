@@ -49,6 +49,19 @@ public class AdminController {
         return ResponseEntity.ok(ApiResponse.ok(adminService.getAdminStats()));
     }
 
+    @GetMapping("/analytics/categories")
+    public ResponseEntity<ApiResponse<List<AnalyticsDto.CategoryBreakdown>>> getCategoryAnalytics() {
+        return ResponseEntity.ok(ApiResponse.ok(adminService.getCategoryBreakdown()));
+    }
+
+    @GetMapping("/analytics/top-artists")
+    public ResponseEntity<ApiResponse<List<AnalyticsDto.TopArtistStats>>> getTopArtists(
+            @RequestParam(defaultValue = "5") int limit
+    ) {
+        int boundedLimit = Math.max(1, Math.min(limit, 25));
+        return ResponseEntity.ok(ApiResponse.ok(adminService.getTopArtists(boundedLimit)));
+    }
+
     @GetMapping("/users")
     public ResponseEntity<ApiResponse<Page<AuthDto.UserSummary>>> searchUsers(
             @RequestParam(required = false) String query,

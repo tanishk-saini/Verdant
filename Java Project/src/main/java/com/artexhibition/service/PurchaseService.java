@@ -1,5 +1,6 @@
 package com.artexhibition.service;
 
+import com.artexhibition.dao.ArtworkJdbcDao;
 import com.artexhibition.dto.PurchaseDto;
 import com.artexhibition.exception.BadRequestException;
 import com.artexhibition.exception.ForbiddenException;
@@ -26,6 +27,7 @@ public class PurchaseService {
     private final PurchaseRepository purchaseRepository;
     private final ArtworkRepository artworkRepository;
     private final NegotiationOfferRepository negotiationOfferRepository;
+    private final ArtworkJdbcDao artworkJdbcDao;
 
     @Value("${app.platform-fee-percent:10.0}")
     private double platformFeePercent;
@@ -33,11 +35,13 @@ public class PurchaseService {
     public PurchaseService(
             PurchaseRepository purchaseRepository,
             ArtworkRepository artworkRepository,
-            NegotiationOfferRepository negotiationOfferRepository
+            NegotiationOfferRepository negotiationOfferRepository,
+            ArtworkJdbcDao artworkJdbcDao
     ) {
         this.purchaseRepository = purchaseRepository;
         this.artworkRepository = artworkRepository;
         this.negotiationOfferRepository = negotiationOfferRepository;
+        this.artworkJdbcDao = artworkJdbcDao;
     }
 
     @Transactional
@@ -62,6 +66,12 @@ public class PurchaseService {
         BigDecimal platformFee = pricePaid.multiply(feeRate).setScale(2, RoundingMode.HALF_UP);
         BigDecimal sellerPayout = pricePaid.subtract(platformFee);
 
+        LocalDateTime now = LocalDateTime.now();
+        int updatedRows = artworkJdbcDao.markArtworkSoldIfAvailable(artwork.getId(), buyer.getId(), now);
+        if (updatedRows == 0) {
+            throw new BadRequestException("This artwork is no longer available for direct purchase.");
+        }
+
         Purchase purchase = new Purchase();
         purchase.setOrderNumber("ORD-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
         purchase.setArtwork(artwork);
@@ -73,18 +83,16 @@ public class PurchaseService {
         purchase.setPurchaseType("DIRECT_SALE");
         purchase.setPaymentStatus(PaymentStatus.SIMULATED_SUCCESS);
         purchase.setPaymentReference("SIM-PAY-" + UUID.randomUUID().toString().substring(0, 12).toUpperCase());
-        purchase.setPurchaseDate(LocalDateTime.now());
+        purchase.setPurchaseDate(now);
         purchase.setBillingName(request.getBillingName().trim());
         purchase.setBillingEmail(request.getBillingEmail().trim());
 
         Purchase savedPurchase = purchaseRepository.save(purchase);
 
-        // Transfer ownership and mark as sold
         artwork.setCurrentOwner(buyer);
         artwork.setStatus(ArtworkStatus.SOLD);
         artwork.setForSale(false);
-        artwork.setUpdatedAt(LocalDateTime.now());
-        artworkRepository.save(artwork);
+        artwork.setUpdatedAt(now);
 
         return savedPurchase;
     }
@@ -112,6 +120,12 @@ public class PurchaseService {
         BigDecimal platformFee = pricePaid.multiply(feeRate).setScale(2, RoundingMode.HALF_UP);
         BigDecimal sellerPayout = pricePaid.subtract(platformFee);
 
+        LocalDateTime now = LocalDateTime.now();
+        int updatedRows = artworkJdbcDao.markArtworkSoldFromOfferIfApproved(artwork.getId(), buyer.getId(), now);
+        if (updatedRows == 0) {
+            throw new BadRequestException("This artwork is no longer available for purchase.");
+        }
+
         Purchase purchase = new Purchase();
         purchase.setOrderNumber("ORD-NEG-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
         purchase.setArtwork(artwork);
@@ -123,7 +137,7 @@ public class PurchaseService {
         purchase.setPurchaseType("NEGOTIATED_OFFER");
         purchase.setPaymentStatus(PaymentStatus.SIMULATED_SUCCESS);
         purchase.setPaymentReference("SIM-NEG-" + UUID.randomUUID().toString().substring(0, 12).toUpperCase());
-        purchase.setPurchaseDate(LocalDateTime.now());
+        purchase.setPurchaseDate(now);
         purchase.setBillingName(request.getBillingName().trim());
         purchase.setBillingEmail(request.getBillingEmail().trim());
 
@@ -133,12 +147,10 @@ public class PurchaseService {
         offer.setStatus(OfferStatus.PURCHASED);
         negotiationOfferRepository.save(offer);
 
-        // Transfer ownership
         artwork.setCurrentOwner(buyer);
         artwork.setStatus(ArtworkStatus.SOLD);
         artwork.setForSale(false);
-        artwork.setUpdatedAt(LocalDateTime.now());
-        artworkRepository.save(artwork);
+        artwork.setUpdatedAt(now);
 
         return savedPurchase;
     }

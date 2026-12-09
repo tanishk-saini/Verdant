@@ -46,13 +46,15 @@ public class SecurityConfig {
                 // Auth endpoints
                 .requestMatchers("/api/auth/**").permitAll()
                 // Public read endpoints
+                .requestMatchers(HttpMethod.GET, "/api/system/overview").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/artworks/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/exhibitions/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auctions/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/users/artists/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/users/{id}").permitAll()
-                // Admin endpoints
+                // Authenticated server-rendered views & admin endpoints
+                .requestMatchers("/certificate/**").authenticated()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 // All other API endpoints require authentication
                 .requestMatchers("/api/**").authenticated()

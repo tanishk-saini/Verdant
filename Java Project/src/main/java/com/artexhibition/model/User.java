@@ -26,10 +26,10 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
-    @Column(length = 2000)
+    @Lob
     private String bio;
 
-    @Column(length = 10000)
+    @Lob
     private String avatarUrl;
     private String location;
     private String website;

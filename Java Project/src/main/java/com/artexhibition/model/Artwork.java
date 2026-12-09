@@ -1,9 +1,21 @@
 package com.artexhibition.model;
 
-import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "artworks")
@@ -16,13 +28,15 @@ public class Artwork {
     @Column(nullable = false)
     private String title;
 
-    @Column(length = 4000)
+    @Column(length = 2000)
     private String description;
 
-    @Column(nullable = false, length = 30000)
+    @Lob
+    @Column(nullable = false, length = 16777216)
     private String imageUrl;
 
-    @Column(length = 30000)
+    @Lob
+    @Column(length = 16777216)
     private String thumbnailUrl;
 
     @ManyToOne(fetch = FetchType.EAGER)
@@ -67,7 +81,8 @@ public class Artwork {
 
     private LocalDateTime updatedAt;
 
-    public Artwork() {}
+    public Artwork() {
+    }
 
     public void recalculateFinalPrice() {
         if (originalPrice == null) {
